@@ -14,6 +14,7 @@
 - [AIX推進](https://takeside.co.jp/aix.html): AIが作業を受け持つ形に業務を組み直す進め方（業務の棚卸し → 1業務で試作 → 現場に定着 → 社内で回す）、事例、費用、よくある質問
 - [サービス（進め方・提供内容）](https://takeside.co.jp/service.html): 動くプロトタイプから始める進め方と、企画・試作・実装・運用までの提供内容
 - [実績・事例](https://takeside.co.jp/works.html): 求人広告運用の自動化、求人作成支援、会議記録・提案支援、制作物のルール判定 AI など（社名は非公開）
+- [売り切りパッケージ](https://takeside.co.jp/packages.html): 求人・広告データの自動チェック、問い合わせの自動集約、商談入力と営業日報の配信。一括払い・月額なし、上限つきの無料版あり
 - [料金・提供形態](https://takeside.co.jp/pricing.html): スポットメニューと料金プラン
 - [規約PDFのWord化](https://takeside.co.jp/kiyaku-word.html): メールで送るだけの規約 Word 化サービス
 - [FAQ・お問い合わせ・会社概要・代表プロフィール](https://takeside.co.jp/contact.html)

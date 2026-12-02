@@ -45,6 +45,17 @@
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+JP:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="styles.css" />
 <link rel="stylesheet" href="pages.css" />
+<style>
+.pict{display:block;width:44px;height:44px;color:var(--accent-2);margin:14px 0 4px}
+.cell.accent .pict{color:inherit}
+.kw-flow{display:flex;align-items:center;gap:clamp(10px,2vw,28px);margin-top:36px;flex-wrap:wrap}
+.kw-flow .st{display:flex;flex-direction:column;align-items:center;gap:8px;font-size:13px;color:var(--ink-2)}
+.kw-flow .st .pict{width:64px;height:64px;margin:0;padding:14px;border:1px solid var(--line);border-radius:50%;background:var(--paper-3);box-sizing:content-box}
+.kw-flow .st.on .pict{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+.kw-flow .ar{font-family:var(--font-mono);color:var(--ink-3);font-size:20px;margin-bottom:26px}
+@media (max-width:560px){.kw-flow{flex-wrap:nowrap;gap:4px;justify-content:space-between}.kw-flow .st .pict{width:32px;height:32px;padding:10px}.kw-flow .st{font-size:11px;flex:1 1 0;min-width:0;text-align:center;word-break:keep-all;overflow-wrap:anywhere}.kw-flow .ar{font-size:14px;margin-bottom:22px}}
+</style>
+
 
 <!-- 構造化データ（サービス） -->
 <script type="application/ld+json">
@@ -68,8 +79,84 @@
   }
 }
 </script>
+<!-- 構造化データ（パンくず・FAQ） -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "トップ",
+      "item": "https://takeside.co.jp/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "サービス",
+      "item": "https://takeside.co.jp/service.html"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "規約PDFのWord化",
+      "item": "https://takeside.co.jp/kiyaku-word.html"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "送ったファイルは保存されますか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "当社の受付メールと保管場所にある原本・お返ししたWordは、ご契約で取り決めた期間が過ぎたら削除します。請求と問い合わせ対応のため、受付の記録（日時・物件名・ファイル名・ページ数など）は残します。処理に使うAIサービスやメールサービス側での扱いも含め、詳しい取り扱いはご契約の際に書面でお示しします。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "どれくらいで戻ってきますか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "ページ数と原本の状態によります。受け付けたときに、ページ数と戻る時期の目安をメールでお知らせします。急ぎの場合はご相談ください。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "手書きの書き込みや、読みにくいスキャンでも大丈夫ですか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "読み取れる範囲でWordにし、判読できない箇所は「［判読不能］」としてコメントでお知らせします。手書きが多い原本は、ご契約の前に仕上がりをご確認ください。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "間違いがあったらどうなりますか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "当方の読み違いによる誤りは、ご契約で取り決めた期間内にお知らせいただければ無料で作り直します。同じファイルを別の内容で作り直す場合は、新しいご依頼として承ります。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "カードで支払えますか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "いまは月末締めの請求書払いでお受けしています。"
+      }
+    }
+  ]
+}
+</script>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-keyboard" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="6" width="19" height="12" rx="2"/><path d="M6 10h1M9.5 10h1M13 10h1M16.5 10h1M6 13.5h1M17 13.5h1M9 14h6"/></symbol><symbol id="i-broken" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h8l4 4v4M6 3v18h7"/><path d="M14 3v4h4"/><path d="M9 11h5M9 14h3"/><path d="M16 15l2 2-2 2 2 2"/></symbol><symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol><symbol id="i-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="M3.5 7l8.5 6 8.5-6"/></symbol><symbol id="i-doc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/><path d="M9 11h6M9 14h6M9 17h4"/></symbol><symbol id="i-invoice" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 11.5h6M9 15h3"/></symbol><symbol id="i-chat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9.5h8M8 12.5h5"/></symbol><symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/><path d="M9 13.5l2 2 4-4"/></symbol><symbol id="i-pen" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16"/><path d="M14.5 4.5l3 3L8 17H5v-3z"/></symbol><symbol id="i-at" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.5"/><path d="M15.5 12v1.5a2.5 2.5 0 0 0 5 0V12a8.5 8.5 0 1 0-3.5 6.9"/></symbol><symbol id="i-sleep" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="13" height="14" rx="2"/><path d="M3 9h13"/><path d="M17.5 4h3l-3 4h3M19 11h2l-2 2.5h2"/></symbol><symbol id="i-person" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="8" r="3.5"/><path d="M3.5 20c.5-4 3-6 6.5-6 1.5 0 2.7.3 3.7 1"/><rect x="15" y="15" width="6" height="5" rx="1"/><path d="M16.5 15v-1.5a1.5 1.5 0 0 1 3 0V15"/></symbol><symbol id="i-pause" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M10 9v6M14 9v6"/></symbol><symbol id="i-question" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5v.7"/><path d="M12 17h.01"/></symbol><symbol id="i-code" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.5 5l-3 14"/></symbol><symbol id="i-spark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M18.5 16v4M16.5 18h4"/></symbol><symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7.5 3v5.5c0 4.5-3.2 8-7.5 9.5-4.3-1.5-7.5-5-7.5-9.5V6z"/><path d="M9 12l2 2 4-4"/></symbol><symbol id="i-word" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/><path d="M8.5 11l1.5 6 2-4.5 2 4.5 1.5-6"/></symbol></svg>
 
 <!-- ============================ HEADER ============================ -->
 <header class="site-header">
@@ -100,6 +187,12 @@
     <p class="crumbs"><a href="index.html">トップ</a> / <a href="service.html">サービス</a> / 規約PDFのWord化</p>
     <h1>規約のPDFを、<br /><span class="keep">メールで送るだけ。</span></h1>
     <p class="lead">スキャンした管理規約・使用細則のPDFを、編集できるWordにしてお返しします。申請書などの様式もWordにします。改正案づくりや総会資料の準備を、打ち直しから始めなくて済みます。</p>
+    <div class="kw-flow" role="img" aria-label="PDFをメールで送ると、Wordになって戻り、月末にまとめて請求">
+      <div class="st"><svg class="pict" aria-hidden="true"><use href="#i-doc"/></svg><span>スキャンPDF</span></div><span class="ar">→</span>
+      <div class="st"><svg class="pict" aria-hidden="true"><use href="#i-mail"/></svg><span>メールで送る</span></div><span class="ar">→</span>
+      <div class="st on"><svg class="pict" aria-hidden="true"><use href="#i-word"/></svg><span>Wordで戻る</span></div><span class="ar">→</span>
+      <div class="st"><svg class="pict" aria-hidden="true"><use href="#i-invoice"/></svg><span>月末に請求</span></div>
+    </div>
   </div>
 </section>
 
@@ -112,9 +205,9 @@
     </div>
 
     <div class="row-grid c3">
-      <div class="cell"><span class="n">よくあること 01</span><h4>文字を打ち直している</h4><p>改正案や新旧対照表をつくる前に、現行の規約を手で入力し直す。</p></div>
-      <div class="cell"><span class="n">よくあること 02</span><h4>変換ソフトでは崩れる</h4><p>PDFをWordに変換すると、条・項・号の字下げや表、申請書の罫線が崩れて直すのに手間がかかる。</p></div>
-      <div class="cell accent"><span class="n">よくあること 03</span><h4>外注は高く、待つ</h4><p>入力代行に頼むと、1ページ数百円〜千円台の費用と、見積もりから納品までの日数がかかる。</p></div>
+      <div class="cell"><span class="n">よくあること 01</span><svg class="pict" aria-hidden="true"><use href="#i-keyboard"/></svg><h4>文字を打ち直している</h4><p>改正案や新旧対照表をつくる前に、現行の規約を手で入力し直す。</p></div>
+      <div class="cell"><span class="n">よくあること 02</span><svg class="pict" aria-hidden="true"><use href="#i-broken"/></svg><h4>変換ソフトでは崩れる</h4><p>PDFをWordに変換すると、条・項・号の字下げや表、申請書の罫線が崩れて直すのに手間がかかる。</p></div>
+      <div class="cell accent"><span class="n">よくあること 03</span><svg class="pict" aria-hidden="true"><use href="#i-clock"/></svg><h4>外注は高く、待つ</h4><p>入力代行に頼むと、1ページ数百円〜千円台の費用と、見積もりから納品までの日数がかかる。</p></div>
     </div>
   </div>
 </section>
@@ -129,7 +222,7 @@
 
     <div class="row-grid c3">
       <div class="cell">
-        <span class="n">Step 1</span>
+        <span class="n">Step 1</span><svg class="pict" aria-hidden="true"><use href="#i-mail"/></svg>
         <h4>PDFをメールで送る</h4>
         <ul>
           <li>専用アドレスにPDFを添付して送るだけ</li>
@@ -138,7 +231,7 @@
         </ul>
       </div>
       <div class="cell">
-        <span class="n">Step 2</span>
+        <span class="n">Step 2</span><svg class="pict" aria-hidden="true"><use href="#i-word"/></svg>
         <h4>Wordにして返す</h4>
         <ul>
           <li>本文と様式（申請書など）をWordに</li>
@@ -147,7 +240,7 @@
         </ul>
       </div>
       <div class="cell accent">
-        <span class="n">Step 3</span>
+        <span class="n">Step 3</span><svg class="pict" aria-hidden="true"><use href="#i-invoice"/></svg>
         <h4>月末にまとめて請求</h4>
         <ul>
           <li>その月にWordにしたページ数で計算</li>
@@ -248,10 +341,10 @@
     </div>
 
     <div class="row-grid c4">
-      <div class="cell"><span class="n">01</span><h4>ご相談</h4><p>物件数や原本の状態（スキャンの有無・手書きの量）をお聞きします。</p></div>
-      <div class="cell"><span class="n">02</span><h4>仕上がりの確認</h4><p>お手元の規約の一部をWordにして、仕上がりを見ていただきます。</p></div>
-      <div class="cell"><span class="n">03</span><h4>ご契約</h4><p>単価・月の上限・データの取り扱いを書面で取り決めます。</p></div>
-      <div class="cell accent"><span class="n">04</span><h4>専用アドレスをお渡し</h4><p>あとは、PDFを送っていただくだけです。</p></div>
+      <div class="cell"><span class="n">01</span><svg class="pict" aria-hidden="true"><use href="#i-chat"/></svg><h4>ご相談</h4><p>物件数や原本の状態（スキャンの有無・手書きの量）をお聞きします。</p></div>
+      <div class="cell"><span class="n">02</span><svg class="pict" aria-hidden="true"><use href="#i-check"/></svg><h4>仕上がりの確認</h4><p>お手元の規約の一部をWordにして、仕上がりを見ていただきます。</p></div>
+      <div class="cell"><span class="n">03</span><svg class="pict" aria-hidden="true"><use href="#i-pen"/></svg><h4>ご契約</h4><p>単価・月の上限・データの取り扱いを書面で取り決めます。</p></div>
+      <div class="cell accent"><span class="n">04</span><svg class="pict" aria-hidden="true"><use href="#i-at"/></svg><h4>専用アドレスをお渡し</h4><p>あとは、PDFを送っていただくだけです。</p></div>
     </div>
 
     <ul class="checks" style="margin-top:28px;">
@@ -303,10 +396,18 @@
     </div>
 
     <div class="row-grid c4">
-      <div class="cell"><span class="n">01</span><h4>使われなくなった</h4><p>作ったけれど、いまは誰も開いていないアプリやツール。</p></div>
-      <div class="cell"><span class="n">02</span><h4>作った人しか分からない</h4><p>使い方や直し方が、作った人の頭の中にしかないもの。</p></div>
-      <div class="cell"><span class="n">03</span><h4>途中で止まっている</h4><p>作りかけのまま、続きを進められていないもの。</p></div>
-      <div class="cell accent"><span class="n">04</span><h4>止まった理由</h4><p>入力が手間、現場の流れに合わない、直せる人がいない、など。</p></div>
+      <div class="cell"><span class="n">01</span><svg class="pict" aria-hidden="true"><use href="#i-sleep"/></svg><h4>使われなくなった</h4><p>作ったけれど、いまは誰も開いていないアプリやツール。</p></div>
+      <div class="cell"><span class="n">02</span><svg class="pict" aria-hidden="true"><use href="#i-person"/></svg><h4>作った人しか分からない</h4><p>使い方や直し方が、作った人の頭の中にしかないもの。</p></div>
+      <div class="cell"><span class="n">03</span><svg class="pict" aria-hidden="true"><use href="#i-pause"/></svg><h4>途中で止まっている</h4><p>作りかけのまま、続きを進められていないもの。</p></div>
+      <div class="cell accent"><span class="n">04</span><svg class="pict" aria-hidden="true"><use href="#i-question"/></svg><h4>止まった理由</h4><p>入力が手間、現場の流れに合わない、直せる人がいない、など。</p></div>
+    </div>
+
+    <h3 style="margin-top:56px;font-size:var(--t-h3);font-weight:600;">作るときの品質</h3>
+    <p class="lead" style="margin-top:12px;">開発・コーディング・セキュリティ対応も、長年の開発経験を活かしつつ、AIへの品質強化の指示と、出来上がりの磨き込みをかけることで、品質を担保しています。セキュリティ対応の範囲は、ご依頼ごとに取り決めます。</p>
+    <div class="row-grid c3" style="margin-top:24px;">
+      <div class="cell"><span class="n">Quality 01</span><svg class="pict" aria-hidden="true"><use href="#i-code"/></svg><h4>長年の開発経験</h4><p>業務システムやアプリを作ってきた経験をもとに、設計と作り方を決めます。</p></div>
+      <div class="cell"><span class="n">Quality 02</span><svg class="pict" aria-hidden="true"><use href="#i-spark"/></svg><h4>AIへの品質強化の指示</h4><p>AIに任せきりにせず、守るべき品質の基準を指示して作らせます。</p></div>
+      <div class="cell accent"><span class="n">Quality 03</span><svg class="pict" aria-hidden="true"><use href="#i-shield"/></svg><h4>出来上がりの磨き込み</h4><p>できたものを確かめ、セキュリティ面も含めて仕上げまで磨き込みます。</p></div>
     </div>
 
     <div class="callout" style="margin-top:24px;">

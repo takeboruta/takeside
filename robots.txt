@@ -1,4 +1,25 @@
+# テイクサイド株式会社 — 検索エンジン・AI のクローラーとも、すべてのページの閲覧を許可しています。
 User-agent: *
+Allow: /
+
+# AI の検索・回答で引用されるよう、主要な AI クローラーも明示的に許可
+User-agent: GPTBot
+Allow: /
+User-agent: OAI-SearchBot
+Allow: /
+User-agent: ChatGPT-User
+Allow: /
+User-agent: ClaudeBot
+Allow: /
+User-agent: Claude-SearchBot
+Allow: /
+User-agent: Claude-User
+Allow: /
+User-agent: PerplexityBot
+Allow: /
+User-agent: Google-Extended
+Allow: /
+User-agent: Applebot-Extended
 Allow: /
 
 Sitemap: https://takeside.co.jp/sitemap.xml

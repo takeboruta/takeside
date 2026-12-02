@@ -49,6 +49,7 @@
 .profile{margin-top:clamp(40px,5vw,64px);max-width:760px;padding:clamp(22px,3vw,32px);border:1px solid var(--line);border-radius:var(--radius);background:var(--paper-3)}
 .profile .n{font-family:var(--font-mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent-2)}
 .profile h3{font-size:var(--t-h3);font-weight:600;margin-top:8px}
+.profile .profile-lead{font-weight:600;color:var(--ink)}
 .profile p{margin-top:14px;font-size:15px;line-height:1.9;color:var(--ink-2)}
 .profile-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px;padding:0;list-style:none}
 .profile-tags li{font-size:12.5px;padding:5px 12px;border:1px solid var(--line);border-radius:999px;color:var(--ink-2);background:var(--paper)}
@@ -86,8 +87,8 @@
     "name": "石田 武士",
     "jobTitle": "代表",
     "url": "https://takeside.co.jp/contact.html#profile",
-    "description": "プロスポーツリーグのアプリ開発や大手求人サイトのPMなど大規模案件を多数経験。2000年からシステム開発の仕事を始め、エンジニアからSE、PM、コンサルタントまでを経験。BtoBからBtoCまで、システム開発・アプリ開発・業務システムなど多数の案件に携わってきました。PerlやJavaから始め、いまはAIに指示しながらつくるバイブコーディングで、自ら構築・開発まで行います。ただ作るだけではなく、売上アップや業務改善につながる開発を一貫して行っています。",
-    "knowsAbout": ["システム開発", "アプリ開発", "業務システム", "プロジェクトマネジメント", "ITコンサルティング", "AI駆動開発"]
+    "description": "中小企業のAIX（AIトランスフォーメーション）推進を、業務の整理から構築・定着まで一貫して担当。プロスポーツリーグのアプリ開発や大手求人サイトのPMなど大規模案件を多数経験。2000年からシステム開発の仕事を始め、エンジニアからSE、PM、コンサルタントまでを経験。BtoBからBtoCまで、システム開発・アプリ開発・業務システムなど多数の案件に携わってきました。PerlやJavaから始め、いまはAIに指示しながらつくるバイブコーディングで、自ら構築・開発まで行います。ただ作るだけではなく、売上アップや業務改善につながる開発を一貫して行っています。",
+    "knowsAbout": ["AIX（AIトランスフォーメーション）推進", "システム開発", "アプリ開発", "業務システム", "プロジェクトマネジメント", "ITコンサルティング", "AI駆動開発"]
   },
   "knowsAbout": ["AI業務自動化・代行", "プロトタイプ開発", "業務自動化", "AIツール開発"]
 }
@@ -303,27 +304,29 @@
     <div class="profile" id="profile">
       <span class="n">Profile</span>
       <h3>代表 石田 武士</h3>
+      <p class="profile-lead">中小企業のAIX（AIトランスフォーメーション）推進を、業務の整理から構築・現場への定着まで一貫して担当しています。</p>
       <p>2000年からシステム開発の仕事を始め、エンジニアからSE、PM、コンサルタントまでを経験。BtoBからBtoCまで、システム開発・アプリ開発・業務システムなど多数の案件に携わってきました。PerlやJavaから始め、いまはAIに指示しながらつくるバイブコーディングで、自ら構築・開発まで行います。ただ作るだけではなく、売上アップや業務改善につながる開発を一貫して行っています。</p>
       <ul class="profile-tags">
+        <li>AIX推進</li>
         <li>2000年〜 システム開発</li>
         <li>エンジニア・SE・PM・コンサル</li>
         <li>BtoB・BtoC</li>
         <li>Perl・Java からAI駆動開発まで</li>
       </ul>
-      <h4 class="profile-sub">最近の主な案件（社名は伏せています）</h4>
+      <h4 class="profile-sub">最近のAIX案件（社名は伏せています）</h4>
       <ul class="profile-cases">
         <li><b>人材紹介会社の業務自動化</b>：新規営業から人材紹介までの業務で、問い合わせの受付や求人原稿の下書きを自動化。構築から運用の伴走まで担当。</li>
         <li><b>求人広告の運用自動化</b>：求人データの取り込みから、重複の判定、表記ゆれの統一、掲載先施設の実在確認までを自動化。本番で運用中。</li>
         <li><b>製造・販売会社の販売管理と営業報告</b>：受注FAXの読み取り、顧客管理システムとの連携、営業日報・週報の自動配信。本番で運用中。</li>
-        <li><b>インテリア家具のサブスクEC</b>：お客さま向けサイト・管理画面・APIをまとめて運用し、チームで継続して機能追加・改修。</li>
       </ul>
       <h4 class="profile-sub">これまでの主な経歴</h4>
       <ul class="profile-cases">
         <li><b>プロスポーツリーグのスマホアプリ開発</b>：プロジェクトマネージャー（PM）</li>
         <li><b>大手アルバイト求人サイト</b>：プロジェクトマネージャー（PM）</li>
+        <li><b>インテリア家具のサブスクEC</b>：お客さま向けサイト・管理画面・APIをまとめて運用し、チームで継続して機能追加・改修。</li>
         <li>そのほか、BtoB・BtoC の大規模案件を多数経験</li>
       </ul>
-      <p class="profile-more"><a href="works.html">ほかの実績を見る →</a></p>
+      <p class="profile-more"><a href="aix.html">AIX推進の進め方を見る →</a>　<a href="works.html">ほかの実績を見る →</a></p>
     </div>
   </div>
 </section>
@@ -344,6 +347,7 @@
         <h4>Service</h4>
         <ul>
           <li><a href="service.html">サービス</a></li>
+          <li><a href="aix.html">AIX推進</a></li>
           <li><a href="works.html">実績・事例</a></li>
           <li><a href="index.html#process">進め方</a></li>
           <li><a href="pricing.html">料金</a></li>

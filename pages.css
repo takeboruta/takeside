@@ -136,7 +136,7 @@
 
 .contact-card {
   background: var(--accent); color: var(--on-accent); border-radius: 12px;
-  /* 下限を 36px→24px に。フォームが入って中身が増えたぶん、狭い画面で内幅を稼ぐ */
+  /* 下限は 24px。狭い画面で内幅を稼ぐ */
   padding: clamp(24px, 4vw, 60px); position: relative; overflow: hidden;
   display: grid; grid-template-columns: 1.1fr 1fr; gap: clamp(28px, 4vw, 56px); align-items: center;
 }
@@ -172,60 +172,15 @@
 .cb-btn:hover { background: #fff; }
 .cb-note { font-size: 12.5px; line-height: 1.7; color: color-mix(in srgb, var(--on-accent) 82%, transparent); }
 
-/* ---- お問い合わせフォーム（朱色カード上） ---- */
-/* フォームは縦に長いので、中央揃えのままだと左のコピーが浮く */
-.contact-card:has(.cform) { align-items: start; }
-.cform { display: flex; flex-direction: column; gap: 14px; }
-.cform[hidden] { display: none; }
-.cf-row { display: flex; flex-direction: column; gap: 6px; }
-.cf-row label {
-  display: flex; align-items: center; gap: 8px;
-  font-size: 13px; font-weight: 500;
-  color: color-mix(in srgb, var(--on-accent) 92%, transparent);
+/* ---- メールでの相談（朱色カードの右カラム） ---- */
+.contact-card:has(.cmail) { align-items: start; }
+.cmail { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; min-width: 0; }
+.cmail :focus-visible { outline: 2px solid var(--on-accent); outline-offset: 2px; }
+/* アドレスは29字の分割不能文字列。320px 幅でカードごと溢れないよう折り返しを許可する */
+.cm-addr {
+  font-size: 18px; font-weight: 600; color: var(--on-accent);
+  text-decoration: underline; text-underline-offset: 4px; overflow-wrap: anywhere; max-width: 100%;
 }
-.cf-row .req {
-  font-family: var(--font-mono); font-size: 10px; letter-spacing: .08em;
-  background: color-mix(in srgb, var(--on-accent) 24%, transparent);
-  border-radius: 3px; padding: 2px 6px;
-}
-.cform input, .cform textarea {
-  width: 100%; font-family: var(--font-jp); font-size: 15px; color: var(--ink);
-  background: var(--paper-3); border: 1px solid transparent;
-  border-radius: var(--radius); padding: 11px 13px;
-}
-.cform textarea { resize: vertical; min-height: 96px; line-height: 1.7; }
-.cform input::placeholder, .cform textarea::placeholder { color: var(--ink-3); }
-.cform :focus-visible { outline: 2px solid var(--on-accent); outline-offset: 2px; }
-/* :user-invalid は「一度触れて外した」場合のみ効くので、入力途中に赤くならない */
-.cform input:user-invalid, .cform textarea:user-invalid { border-color: #7A1F0A; }
-.cf-send {
-  margin-top: 4px; background: var(--on-accent); color: var(--accent-2);
-  justify-content: center; padding: 15px 24px; font-size: 16px;
-}
-.cf-send:hover { background: #fff; }
-.cf-send:disabled { opacity: .7; cursor: wait; }
-/* ボット対策の欄。display:none だと埋めないボットがいるため、画面外へ出して隠す */
-.cf-hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
-.cf-done { display: flex; flex-direction: column; gap: 12px; align-self: center; }
-.cf-done[hidden] { display: none; }
-.cf-error {
-  margin: 0; padding: 10px 13px; font-size: 13.5px; line-height: 1.6;
-  background: color-mix(in srgb, #000 22%, transparent);
-  color: var(--on-accent); border-radius: var(--radius);
-}
-.cf-note {
-  margin: 0; font-size: 12.5px; line-height: 1.7;
-  color: color-mix(in srgb, var(--on-accent) 82%, transparent);
-}
-.cf-fallback {
-  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
-  margin-top: 2px; padding-top: 13px;
-  border-top: 1px solid color-mix(in srgb, var(--on-accent) 30%, transparent);
-}
-/* メールアドレスは29字の分割不能文字列。そのままだと 320px 幅でカードの
-   min-content を押し上げ、カードごと画面外へ溢れる。折り返しを許可して逃がす。 */
-.cf-fallback .cf-note { min-width: 0; overflow-wrap: anywhere; }
-.cf-acts { display: flex; flex-wrap: wrap; gap: 8px; }
 .cf-copy {
   font-family: var(--font-mono); font-size: 11.5px; cursor: pointer; white-space: nowrap;
   background: transparent; color: var(--on-accent);

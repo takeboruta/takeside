@@ -1,5 +1,5 @@
 """計算ツール「iDeCoと小規模企業共済、受け取る順番の税金計算」のページを draft_public/tools/ideco-kyosai/ に作る。
-ツール_生活保護の目安/build.py のあとに動かす（トップページの「試算ツール」に1行足すため。ふだんは 作り直し.py から呼ぶ）。公開はしない。
+ツール_生活保護の目安/build.py のあとに動かす（ふだんは 作り直し.py から呼ぶ）。公開はしない。
 計算は calc.js、画面は ui.js、文章は page.html、見た目は ik.css。計算を直したら `node 試験/test.js` を通してから作り直す。
 ページ内の script を変えたら、最後に表示するハッシュを firebase.json の Content-Security-Policy に足す。"""
 import base64,hashlib,pathlib,re,shutil,sys
@@ -19,9 +19,7 @@ def sub(p,r,k,fl=0):
     s,n=re.subn(p,lambda _:r,s,flags=fl); assert n==k,(p,n)
 sub(r"https://takeside\.co\.jp/og-image\.png\?v=2(?=\" />)",f"{SITE}{PATH}og.png",2); sub(r'(?<=<meta property="og:image:alt" content=")[^"]*',T+"。3つの数字から計算する無料のツール",1)
 sub("</head>",CSS+"</head>",1); f.write_text(s,encoding="utf-8"); shutil.copy(H/"og.png",f.parent/"og.png")
-# トップページの「試算ツール」に1行足す。sitemap にも足す
-t=(P/"index.html").read_text(encoding="utf-8"); m=re.search(r'\n *<li><b><a href="/tools/seikatsuhogo/">.*?</li>',t); assert m and PATH not in t
-(P/"index.html").write_text(t[:m.end()]+f'\n      <li><b><a href="{PATH}">{T}</a></b>（掛け始めた年齢・月の掛金・受け取る年齢から計算）</li>'+t[m.end():],encoding="utf-8")
+# データの一覧ページからの入口は、一覧を作る側（データ集/build.py）に書く
 x=(P/"sitemap.xml").read_text(encoding="utf-8"); assert PATH not in x; (P/"sitemap.xml").write_text(x.replace("</urlset>",f"  <url><loc>{SITE}{PATH}</loc><lastmod>{DAY}</lastmod></url>\n</urlset>"),encoding="utf-8")
 k="'sha256-"+base64.b64encode(hashlib.sha256(js.encode()).digest()).decode()+"'"
 print("iDeCoと共済の計算: CSP のハッシュ",k,"" if k in (R/"firebase.json").read_text(encoding="utf-8") else "← firebase.json に無い。足してください")

@@ -1,0 +1,27 @@
+"""計算ツール「iDeCoと小規模企業共済、受け取る順番の税金計算」のページを draft_public/tools/ideco-kyosai/ に作る。
+ツール_生活保護の目安/build.py のあとに動かす（トップページの「試算ツール」に1行足すため。ふだんは 作り直し.py から呼ぶ）。公開はしない。
+計算は calc.js、画面は ui.js、文章は page.html、見た目は ik.css。計算を直したら `node 試験/test.js` を通してから作り直す。
+ページ内の script を変えたら、最後に表示するハッシュを firebase.json の Content-Security-Policy に足す。"""
+import base64,hashlib,pathlib,re,shutil,sys
+H=pathlib.Path(__file__).resolve().parent; R=H.parent; sys.path.insert(0,str(R/"下書き_ニュース"))
+from common import SITE,ORG,shell
+P=R/"draft_public"; PATH="/tools/ideco-kyosai/"; DAY="2026-12-27"; T="iDeCoと小規模企業共済、受け取る順番の税金計算"
+LEAD="3つの数字を入れると、税金がいちばん少ない受け取る順番を計算します。"
+CSS="""<style>.page-hero h1{max-width:none;font-size:clamp(23px,7.4vw,60px)}@media(max-width:600px){.page-hero h1 br{display:inline}}.page-hero h1 .keep{white-space:nowrap}.page-hero .lead{text-wrap:pretty;word-break:auto-phrase;max-width:46em}.sh summary{cursor:pointer;font-weight:600;padding:10px 0;font-size:15px}.sh-more{display:grid;gap:16px;padding-top:8px}.sh details{border-block:1px solid var(--line)}.sh details[open]{padding-bottom:18px}.sh input::placeholder{color:#6f6c62;opacity:1}.sh-as{background:var(--paper-2);border-radius:8px;padding:14px 16px;font-size:14px}.sh-as b{display:block}.sh-as button{font:inherit;color:var(--accent-2);text-decoration:underline;background:none;border:0;padding:4px 0;min-height:32px;cursor:pointer}.sh{display:grid;grid-template-columns:minmax(0,400px) minmax(0,1fr);gap:clamp(20px,3vw,44px);align-items:start}.sh [hidden]{display:none!important}.sh-in{display:grid;gap:16px;background:var(--paper-3);border:1px solid var(--line);border-radius:14px;padding:clamp(18px,2vw,26px)}.sh label{display:grid;gap:6px;font-size:14px;font-weight:600;line-height:1.5;align-content:end}.sh label small,.sh-note{font-size:13px;font-weight:400;color:var(--ink-2);line-height:1.7}.sh small a{text-decoration:underline}.sh input,.sh select{font:16px/1.4 var(--font-jp);width:100%;min-width:0;min-height:46px;padding:10px 12px;border:1px solid var(--ink-3);border-radius:6px;background:#fff;color:var(--ink)}.sh input:focus-visible,.sh select:focus-visible{outline:3px solid var(--accent);outline-offset:1px}.sh input[aria-invalid=true]{border-color:var(--accent-2);border-width:2px}.sh-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}.sh-note{margin:0}.sh-out{min-width:0}.sh-big{word-break:auto-phrase;text-wrap:balance;font-size:clamp(25px,3vw,38px);line-height:1.35;margin:0 0 10px}.sh-out p{line-height:1.85}.sh-out h3{font-size:18px;margin:28px 0 10px}.sh-err{color:var(--accent-2);font-weight:600}.sh-figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:20px;border-block:1px solid var(--line);padding:18px 0;margin:18px 0}.sh-figs b{display:block;font-size:26px;line-height:1.4}.sh-figs span{font-size:13px;color:var(--ink-2);line-height:1.6;display:block}#chart{width:100%;height:280px}#chart text{font-size:12px;fill:var(--ink-2);font-family:var(--font-jp)}#chart .grid{stroke:var(--line)}#chart .sav{fill:none;stroke:var(--ink);stroke-width:2.5}#chart .mark{stroke:var(--accent);stroke-width:2}#chart .mt{fill:var(--accent-2);font-weight:600;font-size:13px}.sh-t{width:100%;border-collapse:collapse;font-size:15px;line-height:1.6;margin-bottom:16px}.sh-t th{text-align:left;font-size:13px;color:var(--ink-2);font-weight:600}.sh-t th,.sh-t td{padding:10px 8px 10px 0;border-bottom:1px solid var(--line);vertical-align:top}.pts a{overflow-wrap:anywhere}@media(max-width:900px){.sh{grid-template-columns:minmax(0,1fr)}}""" + (H/"ik.css").read_text(encoding="utf-8") + """</style>
+"""
+js="\n"+re.sub(r"\nif \(typeof module.*","",(H/"calc.js").read_text(encoding="utf-8")).rstrip()+"\n"+(H/"ui.js").read_text(encoding="utf-8").rstrip()+"\n"; assert "</script" not in js
+body=(H/"page.html").read_text(encoding="utf-8")+f"<script>{js}</script>\n"
+app={"@context":"https://schema.org","@type":"WebApplication","name":T,"url":SITE+PATH,"description":LEAD,"applicationCategory":"FinanceApplication","operatingSystem":"Any","inLanguage":"ja","isAccessibleForFree":True,"dateModified":DAY,"publisher":ORG}
+shell(PATH,T,["iDeCoと共済、","先に受け取るならどっち"],LEAD,f"最終更新 {DAY} ／ 編集 テイクサイド株式会社",body,[("TAKESIDE.AI","/")],[app],P)
+f=P/PATH.strip("/")/"index.html"; s=f.read_text(encoding="utf-8")
+def sub(p,r,k,fl=0):
+    global s
+    s,n=re.subn(p,lambda _:r,s,flags=fl); assert n==k,(p,n)
+sub(r"https://takeside\.co\.jp/og-image\.png\?v=2(?=\" />)",f"{SITE}{PATH}og.png",2); sub(r'(?<=<meta property="og:image:alt" content=")[^"]*',T+"。3つの数字から計算する無料のツール",1)
+sub("</head>",CSS+"</head>",1); f.write_text(s,encoding="utf-8"); shutil.copy(H/"og.png",f.parent/"og.png")
+# トップページの「試算ツール」に1行足す。sitemap にも足す
+t=(P/"index.html").read_text(encoding="utf-8"); m=re.search(r'\n *<li><b><a href="/tools/seikatsuhogo/">.*?</li>',t); assert m and PATH not in t
+(P/"index.html").write_text(t[:m.end()]+f'\n      <li><b><a href="{PATH}">{T}</a></b>（掛け始めた年齢・月の掛金・受け取る年齢から計算）</li>'+t[m.end():],encoding="utf-8")
+x=(P/"sitemap.xml").read_text(encoding="utf-8"); assert PATH not in x; (P/"sitemap.xml").write_text(x.replace("</urlset>",f"  <url><loc>{SITE}{PATH}</loc><lastmod>{DAY}</lastmod></url>\n</urlset>"),encoding="utf-8")
+k="'sha256-"+base64.b64encode(hashlib.sha256(js.encode()).digest()).decode()+"'"
+print("iDeCoと共済の計算: CSP のハッシュ",k,"" if k in (R/"firebase.json").read_text(encoding="utf-8") else "← firebase.json に無い。足してください")

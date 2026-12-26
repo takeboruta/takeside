@@ -1,0 +1,52 @@
+<section class="section" style="padding-top:8px;padding-bottom:24px"><div class="wrap sh" id="tool">
+<div class="sh-in">
+<label for="from">掛け始めた年齢<input id="from" type="number" inputmode="numeric" value="40"></label>
+<label for="monthly">月の掛金(万円)<input id="monthly" type="number" inputmode="decimal" step="0.1" value="3"><small>iDeCoと共済に、それぞれ同じ額を掛けるとします</small></label>
+<label for="kAt">事業をやめて、共済を受け取る年齢<input id="kAt" type="number" inputmode="numeric" value="70"></label>
+<details id="more"><summary>くわしく入れる</summary><div class="sh-more">
+<p class="sh-note">空欄のところは、薄い字の数字で計算します。</p>
+<h2 class="ik-h">iDeCo</h2>
+<div class="sh-row"><label for="dFrom">始めた年齢<input id="dFrom" type="number" inputmode="numeric"></label>
+<label for="dTo">掛け終わる年齢<input id="dTo" type="number" inputmode="numeric"></label></div>
+<div class="sh-row"><label for="dMonthly">月の掛金(万円)<input id="dMonthly" type="number" inputmode="decimal" step="0.1"></label>
+<label for="dAmount">受け取る額(万円)<input id="dAmount" type="number" inputmode="decimal" step="10"></label></div>
+<h2 class="ik-h">小規模企業共済</h2>
+<div class="sh-row"><label for="kFrom">始めた年齢<input id="kFrom" type="number" inputmode="numeric"></label>
+<label for="kMonthly">月の掛金(万円)<input id="kMonthly" type="number" inputmode="decimal" step="0.05"></label></div>
+<label for="kind">受け取る理由<select id="kind"><option value="A">事業をやめる・会社を解散する</option><option value="B">65歳以上で会社の役員を退く</option><option value="B15">65歳以上で、仕事を続けながら</option></select></label>
+</div></details>
+<p class="sh-note">入力した数字は、送信も保存もしません。</p>
+</div>
+<div class="sh-out"><p id="err" class="sh-err" role="alert" hidden></p>
+<div id="out"><div aria-live="polite"><h2 class="sh-big" id="headline"></h2><p id="why"></p></div>
+<ul class="ik-c" id="cards"></ul>
+<p class="sh-note" id="amounts"></p>
+<details id="ages"><summary>iDeCoを受け取る年齢ごとに見る</summary><svg id="chart" role="img"></svg></details>
+<p class="sh-note">どちらもまとめて受け取るときの目安です。会社の退職金がある人は、結果が変わります。決める前に、税理士か税務署に確認してください。</p></div></div>
+</div></section>
+<section class="section" style="padding-top:8px"><div class="wrap ik-d">
+<details><summary>計算のしかた</summary><ul class="pts">
+<li><b>どちらもまとめて受け取る</b>(一時金)場合の計算です。税金の上では、どちらも退職金と同じ扱いになります。</li>
+<li><b>退職所得控除</b>は、掛けた年数が20年までは1年40万円、20年を超えた分は1年70万円です。最低額は80万円です。控除を超えた分の半分に、所得税と住民税がかかります。</li>
+<li><b>iDeCoを先に受け取る</b>ときは、10年空くと控除を別々に使えます。空かないときは、期間が重なった年数の控除を、あとの共済から引きます。</li>
+<li><b>共済を先に受け取る</b>ときは、20年空くと別々に使えます。空かないときは、重なった年数の控除を、あとのiDeCoから引きます。</li>
+<li><b>同じ年に受け取る</b>ときは、額を合計し、重なりを除いた年数で控除を1回だけ計算します。</li>
+<li><b>共済の額</b>は、小規模企業共済法施行令の表にある基本共済金です。途中で掛金を変えていない前提です。</li>
+<li><b>iDeCoの額</b>は、入れなければ掛金の合計です。増えた分は入れていません。受け取る年齢を変えても、同じ額と置いています。</li>
+</ul></details>
+<details><summary>計算に入れていないもの</summary><ul class="pts">
+<li>会社から出る退職金や、企業型の確定拠出年金。同じ控除を使うので、ある人は結果が変わります</li>
+<li>年金のように分けて受け取る場合の税金と、社会保険料への影響</li>
+<li>共済に上乗せされることがある付加共済金と、iDeCoの手数料</li>
+<li>掛けた期間が6年に満たない場合。短い期間には別の計算があります</li>
+<li>2025年までに受け取ったiDeCoの一時金。空ける年数が違います</li>
+<li>iDeCoの掛金の上限の判定。上限は働き方で変わります</li>
+<li>これからの制度の見直し</li>
+</ul></details>
+<details><summary>出典</summary><ul class="pts">
+<li>控除の額、空ける年数、税金の計算: <a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/gensen/2732.htm" target="_blank" rel="noopener">国税庁「No.2732 退職手当等に対する源泉徴収」(2026年4月1日現在)</a></li>
+<li>iDeCoと共済の一時金の扱い: <a href="https://laws.e-gov.go.jp/law/340CO0000000096" target="_blank" rel="noopener">所得税法施行令 第69条・第70条・第72条</a></li>
+<li>共済金の額: <a href="https://laws.e-gov.go.jp/law/340CO0000000185" target="_blank" rel="noopener">小規模企業共済法施行令 別表第一</a></li>
+<li>iDeCoを受け取れる年齢: <a href="https://laws.e-gov.go.jp/law/413AC0000000088" target="_blank" rel="noopener">確定拠出年金法 第33条・第34条</a></li>
+</ul></details>
+</div></section>

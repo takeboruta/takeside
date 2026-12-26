@@ -346,7 +346,7 @@
       <p class="lead">何を頼めばいいか分からない段階からで構いません。ライトプラン以上は、プロトタイプ作成まで基本0円です。</p>
     </div>
     <div class="hero-cta">
-      <a class="btn btn-primary" href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ2cwf1pSHmtPj2GKnBprV_JeadK1kNqDCPhiUn0WTrGW8DF6CZY1ZC_989tFxsOzMI3i6f59jqI" target="_blank" rel="noopener">無料相談を予約する<span class="arr">→</span></a>
+      <a class="btn btn-primary" id="cta-book" href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ2cwf1pSHmtPj2GKnBprV_JeadK1kNqDCPhiUn0WTrGW8DF6CZY1ZC_989tFxsOzMI3i6f59jqI" target="_blank" rel="noopener">無料相談を予約する<span class="arr">→</span></a>
       <a class="btn btn-ghost" href="contact.html#contact">メールで相談する<span class="arr">→</span></a>
     </div>
   </div>
@@ -417,6 +417,11 @@
         tgl.textContent = open ? '✕' : '☰';
       });
     }
+    // 予約ボタンのクリックを contact.html と同じイベント名で数える
+    var book = document.getElementById('cta-book');
+    if (book) book.addEventListener('click', function () {
+      if (typeof gtag === 'function') gtag('event', 'booking_click');
+    });
   })();
 </script>
 

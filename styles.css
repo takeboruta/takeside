@@ -504,6 +504,8 @@ h1, h2, h3, h4, .h2 {
   font-family: var(--font-en); font-weight: 600; line-height: 1;
   font-size: clamp(40px, 4vw, 54px); letter-spacing: -0.03em; font-variant-numeric: tabular-nums;
 }
+.pr-price .v-quote { font-family: inherit; font-size: 26px; letter-spacing: 0; }
+.pr-price .v-quote::before { content: "\200b"; font-family: var(--font-en); font-size: clamp(40px, 4vw, 54px); }
 .pr-price .u { font-size: 15px; font-weight: 500; color: var(--ink-2); }
 /* 税区分は価格の一部として必ず見せるが、数字より目立たせない */
 .tax { font-size: 11.5px; font-weight: 400; color: var(--ink-3); margin-left: 2px; }

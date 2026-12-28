@@ -92,6 +92,8 @@
 .plan .pname { font-family: var(--font-mono); font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--accent-2); }
 .plan .price { display: flex; align-items: baseline; gap: 6px; }
 .plan .price .v { font-family: var(--font-en); font-weight: 600; font-size: clamp(34px, 3.4vw, 46px); letter-spacing: -0.02em; }
+.plan .price .v-quote { font-family: inherit; font-size: clamp(26px, 2.4vw, 32px); letter-spacing: 0; }
+.plan .price .v-quote::before { content: "\200b"; font-family: var(--font-en); font-size: clamp(34px, 3.4vw, 46px); }
 .plan .price .u { font-size: 14px; color: var(--ink-3); }
 .plan .desc { font-size: 14.5px; color: var(--ink-2); line-height: 1.65; }
 .plan ul { list-style: none; margin: 6px 0 0; padding: 0; display: flex; flex-direction: column; gap: 12px; }
